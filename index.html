@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mano Palani Raja — AI Engineer</title>
+<meta name="description" content="Mano Palani Raja — AI Engineer building RAG systems, distributed backends and AI platforms." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#070B14;
+  --surface:#0D1422;
+  --raise:#121B2E;
+  --line:rgba(146,168,210,.14);
+  --text:#DCE3F2;
+  --muted:#8B96AD;
+  --amber:#FFB454;
+  --cyan:#6EE7E0;
+  --maxw:1060px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--amber);color:#1a1206}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;
+  backdrop-filter:blur(10px);
+  background:linear-gradient(rgba(7,11,20,.85),rgba(7,11,20,.55));
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-logo{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);
+  text-decoration:none;letter-spacing:.04em;
+}
+.nav-logo b{color:var(--amber);font-weight:500}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  text-decoration:none;letter-spacing:.05em;transition:color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#space{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fade{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 30% 45%, transparent 30%, rgba(7,11,20,.55) 75%, var(--ink) 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;width:100%;max-width:var(--maxw);
+  margin:0 auto;padding:110px 28px 80px;pointer-events:none;
+}
+.hero-inner a,.hero-inner .vec{pointer-events:auto}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;
+  color:var(--cyan);margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(44px,7.5vw,86px);line-height:1.02;letter-spacing:-.015em;
+  max-width:14ch;
+}
+.hero h1 .dim{color:var(--muted);font-weight:700}
+.hero p.tag{
+  margin-top:22px;max-width:54ch;color:var(--muted);font-size:17px;
+}
+.hero p.tag b{color:var(--text);font-weight:500}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;
+  padding:12px 22px;border-radius:4px;text-decoration:none;transition:transform .15s,background .2s,color .2s;
+  display:inline-block;
+}
+.btn-amber{background:var(--amber);color:#1a1206}
+.btn-amber:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-coords{
+  position:absolute;bottom:26px;left:28px;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;
+}
+.scroll-hint{
+  position:absolute;bottom:26px;right:28px;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+  writing-mode:vertical-rl;letter-spacing:.2em;
+}
+
+/* ---------- sections ---------- */
+section{padding:96px 28px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;flex-wrap:wrap}
+.vec{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);
+  letter-spacing:.04em;border:1px solid var(--line);border-radius:99px;
+  padding:4px 12px;white-space:nowrap;
+}
+h2{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(28px,4vw,40px);letter-spacing:-.01em;
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+.about-grid p{color:var(--muted);font-size:16.5px}
+.about-grid p + p{margin-top:16px}
+.about-grid p b{color:var(--text);font-weight:500}
+.fact-card{
+  border:1px solid var(--line);border-radius:8px;background:var(--surface);
+  padding:22px 24px;
+}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.fact:last-child{border-bottom:0}
+.fact span:first-child{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)}
+.fact span:last-child{color:var(--text);text-align:right}
+
+/* ---------- skills ---------- */
+#skills{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.skill-group{
+  border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:var(--ink);
+  transition:border-color .25s,transform .25s;
+}
+.skill-group:hover{border-color:rgba(110,231,224,.45);transform:translateY(-3px)}
+.skill-group h4{
+  font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;
+  letter-spacing:.07em;color:var(--amber);margin-bottom:14px;text-transform:uppercase;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12.5px;color:var(--text);border:1px solid var(--line);
+  border-radius:4px;padding:5px 10px;background:var(--raise);
+}
+
+/* ---------- experience ---------- */
+.xp{border-left:1px solid var(--line);margin-left:6px}
+.xp-item{position:relative;padding:0 0 52px 34px}
+.xp-item:last-child{padding-bottom:0}
+.xp-item::before{
+  content:"";position:absolute;left:-5.5px;top:8px;width:10px;height:10px;border-radius:50%;
+  background:var(--ink);border:2px solid var(--cyan);
+}
+.xp-item.amber::before{border-color:var(--amber)}
+.xp-when{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.xp-role{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin:6px 0 2px}
+.xp-co{font-size:14px;color:var(--cyan);margin-bottom:12px}
+.xp-item ul{list-style:none}
+.xp-item li{
+  color:var(--muted);font-size:15px;padding-left:18px;position:relative;margin-bottom:7px;
+}
+.xp-item li::before{content:"▸";position:absolute;left:0;color:var(--amber);font-size:11px;top:4px}
+
+/* ---------- projects ---------- */
+#projects{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.proj{
+  border:1px solid var(--line);border-radius:8px;background:var(--ink);
+  padding:24px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .25s,transform .25s;position:relative;overflow:hidden;
+}
+.proj::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--amber));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s;
+}
+.proj:hover{border-color:rgba(255,180,84,.4);transform:translateY(-3px)}
+.proj:hover::after{transform:scaleX(1)}
+.proj h4{font-family:'Syne',sans-serif;font-weight:700;font-size:18px}
+.proj .stack{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.03em}
+.proj ul{list-style:none}
+.proj li{color:var(--muted);font-size:14px;padding-left:16px;position:relative;margin-bottom:6px}
+.proj li::before{content:"·";position:absolute;left:2px;color:var(--amber)}
+
+/* ---------- contact ---------- */
+#contact{text-align:center;padding-bottom:60px}
+#contact h2{margin-bottom:14px}
+#contact p{color:var(--muted);max-width:46ch;margin:0 auto 30px}
+.contact-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.edu{
+  margin-top:64px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  letter-spacing:.03em;
+}
+footer{
+  border-top:1px solid var(--line);padding:22px 28px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:840px){
+  .about-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .scroll-hint{display:none}
+  section{padding:72px 20px}
+  .hero-inner{padding:120px 20px 90px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#top"><b>mano</b>@palani-raja:~$</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="hero-fade"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow">// retrieval · embeddings · distributed systems</p>
+    <h1>Mano Palani Raja<br><span class="dim">builds AI that finds the right answer.</span></h1>
+    <p class="tag">
+      AI Engineer with <b>4+ years</b> across backend and applied AI — designing
+      <b>RAG pipelines</b>, vector search with <b>ChromaDB</b>, and high-scale
+      distributed services with <b>Java, Spring Boot &amp; Kafka</b> on AWS.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="mailto:manopalaniraja.jobs@gmail.com">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-coords" id="coords">vec[0.00, 0.00, 0.00]</div>
+  <div class="scroll-hint">SCROLL ↓</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="vec">[0.12, 0.88, 0.34]</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>
+          I'm a software engineer who moved from building <b>scalable backend systems</b> into
+          <b>applied AI</b> — and now works where the two meet. My day-to-day spans distributed
+          microservices, event-driven pipelines, and LLM-powered systems that retrieve, rank
+          and reason over real documents.
+        </p>
+        <p>
+          Hands-on, I've built <b>Retrieval-Augmented Generation</b> pipelines end to end:
+          document chunking, embedding generation, semantic search over ChromaDB, and response
+          layers on top of OpenAI and Gemini APIs — alongside document intelligence systems
+          like resume parsing and structuring engines.
+        </p>
+        <p>
+          I care about systems that stay fast and correct at scale: clean schema design,
+          measured retrieval quality, and infrastructure that's reproducible from data
+          version to deployment.
+        </p>
+      </div>
+      <div class="fact-card reveal">
+        <div class="fact"><span>location</span><span>Bangalore, India</span></div>
+        <div class="fact"><span>experience</span><span>4+ years</span></div>
+        <div class="fact"><span>focus</span><span>RAG · Backend · Distributed AI</span></div>
+        <div class="fact"><span>core_stack</span><span>Java · Python · Spring · Kafka</span></div>
+        <div class="fact"><span>vector_db</span><span>ChromaDB</span></div>
+        <div class="fact"><span>cloud</span><span>AWS · Docker · K8s</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="vec">[0.67, 0.21, 0.93]</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h4>AI / ML &amp; LLM systems</h4>
+        <div class="chips">
+          <span class="chip">RAG</span><span class="chip">ChromaDB</span>
+          <span class="chip">Vector embeddings</span><span class="chip">Semantic search</span>
+          <span class="chip">OpenAI / Gemini APIs</span><span class="chip">Prompt engineering</span>
+          <span class="chip">LangChain</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Languages &amp; backend</h4>
+        <div class="chips">
+          <span class="chip">Java</span><span class="chip">Python</span>
+          <span class="chip">JavaScript</span><span class="chip">SQL</span>
+          <span class="chip">Spring Boot</span><span class="chip">Microservices</span>
+          <span class="chip">REST APIs</span><span class="chip">Hibernate</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Data engineering</h4>
+        <div class="chips">
+          <span class="chip">Document processing</span><span class="chip">Data chunking</span>
+          <span class="chip">ETL pipelines</span><span class="chip">DVC</span>
+          <span class="chip">Kafka</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Databases</h4>
+        <div class="chips">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+          <span class="chip">ChromaDB (vector)</span><span class="chip">Schema design</span>
+          <span class="chip">Indexing</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Cloud &amp; DevOps</h4>
+        <div class="chips">
+          <span class="chip">AWS EC2 / S3 / Lambda</span><span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span><span class="chip">CI/CD</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="vec">[0.45, 0.77, 0.19]</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="xp">
+      <div class="xp-item amber reveal">
+        <p class="xp-when">FEB 2024 — MAY 2026</p>
+        <h3 class="xp-role">Senior Associate</h3>
+        <p class="xp-co">IAMNEO Edutech Pvt Ltd</p>
+        <ul>
+          <li>Built distributed backend systems using Java, Spring Boot, Python and Kafka for high-scale workflows.</li>
+          <li>Designed AI-assisted evaluation workflows inspired by RAG-style document processing pipelines.</li>
+          <li>Worked on structured data pipelines: document ingestion, preprocessing and transformation.</li>
+          <li>Designed schema models for scalable data storage and optimized retrieval performance.</li>
+          <li>Implemented secure authentication (JWT + RBAC) for enterprise applications.</li>
+        </ul>
+      </div>
+      <div class="xp-item reveal">
+        <p class="xp-when">APR 2022 — FEB 2024</p>
+        <h3 class="xp-role">Freelance Full Stack Developer</h3>
+        <p class="xp-co">Independent</p>
+        <ul>
+          <li>Built full-stack applications with Java, Spring Boot, React, Python and SQL databases.</li>
+          <li>Designed REST APIs with performance optimization and scalable architecture principles.</li>
+          <li>Implemented CI/CD with GitHub Actions and containerized deployments using Docker.</li>
+          <li>Designed relational schemas with normalization, indexing and query optimization.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="vec">[0.91, 0.08, 0.56]</span>
+      <h2>Key projects</h2>
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <h4>RAG ChromaDB Resume Assistant</h4>
+        <p class="stack">Python · ChromaDB · LangChain · OpenAI/Gemini · Embeddings</p>
+        <ul>
+          <li>End-to-end RAG system with semantic retrieval over ChromaDB.</li>
+          <li>Document chunking, embedding generation and similarity-search pipeline.</li>
+          <li>LLM response layer answering questions grounded in resume context.</li>
+        </ul>
+      </article>
+      <article class="proj reveal">
+        <h4>NeoColab Engine — Distributed Coding Platform</h4>
+        <p class="stack">Java · Python · Spring Boot · Kafka · AWS · Docker</p>
+        <ul>
+          <li>Distributed microservice architecture for a coding evaluation system.</li>
+          <li>Event-driven pipeline with Kafka for asynchronous processing.</li>
+          <li>Secure sandbox execution for isolated code evaluation.</li>
+        </ul>
+      </article>
+      <article class="proj reveal">
+        <h4>Resume Parser &amp; Structuring System</h4>
+        <p class="stack">Python · NLP · Regex · Document processing</p>
+        <ul>
+          <li>Parsing engine extracting structured data from unstructured PDFs.</li>
+          <li>NLP + rule-based extraction of skills, experience and education.</li>
+          <li>Preprocessing pipeline to clean and normalize resume data.</li>
+        </ul>
+      </article>
+      <article class="proj reveal">
+        <h4>DVC Data Pipeline Demo</h4>
+        <p class="stack">Python · DVC · Git · Data pipelines</p>
+        <ul>
+          <li>Data Version Control pipeline for ML datasets and experiment tracking.</li>
+          <li>Reproducible data workflows for ML experimentation.</li>
+          <li>Git-based versioning integrated with dataset lifecycle management.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center">
+      <span class="vec">[1.00, 1.00, 1.00]</span>
+    </div>
+    <h2 class="reveal">Let's build something that retrieves well.</h2>
+    <p class="reveal">Open to AI engineering and backend roles — RAG systems, LLM platforms, and distributed services.</p>
+    <div class="contact-row reveal">
+      <a class="btn btn-amber" href="mailto:manopalaniraja.jobs@gmail.com">manopalaniraja.jobs@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+917448684409">+91 74486 84409</a>
+      <a class="btn btn-ghost" href="https://github.com/mano2102" target="_blank" rel="noopener">github.com/mano2102</a>
+    </div>
+    <p class="edu reveal">B.E — Hindustan College of Engineering · 2021</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Mano Palani Raja</span>
+  <span>rendered in three.js · 800 vectors · cosine-similar by design</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   EMBEDDING SPACE — a 3D vector field of clustered "documents"
+   ============================================================ */
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('space');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 2, 0.1, 200);
+  camera.position.set(0, 0, 34);
+
+  // ---- gaussian helper
+  function gauss(){ let s=0; for(let i=0;i<6;i++) s+=Math.random(); return (s/6-0.5)*2; }
+
+  // ---- clusters: each one a "topic" in embedding space
+  const CLUSTERS = [
+    {center:[-12,  5, -4], n:200, spread:4.5, color:0x6EE7E0}, // retrieval
+    {center:[ 10,  7,  2], n:170, spread:4.0, color:0x6EE7E0}, // backend
+    {center:[  4, -8, -6], n:170, spread:4.2, color:0x6EE7E0}, // data
+    {center:[-6, -10,  5], n:140, spread:3.6, color:0xFFB454}, // accent cluster
+    {center:[ 14, -2, -10],n:120, spread:3.2, color:0x6EE7E0}, // cloud
+  ];
+
+  const positions = [];
+  const colors = [];
+  const tmpColor = new THREE.Color();
+  CLUSTERS.forEach(c=>{
+    for(let i=0;i<c.n;i++){
+      positions.push(
+        c.center[0] + gauss()*c.spread,
+        c.center[1] + gauss()*c.spread,
+        c.center[2] + gauss()*c.spread
+      );
+      tmpColor.setHex(c.color);
+      // slight brightness variance
+      const v = 0.6 + Math.random()*0.4;
+      colors.push(tmpColor.r*v, tmpColor.g*v, tmpColor.b*v);
+    }
+  });
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.22, vertexColors: true, transparent: true, opacity: 0.95,
+    sizeAttenuation: true, depthWrite: false
+  });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  // ---- nearest-neighbour lines inside clusters (similarity edges)
+  const linePos = [];
+  let offset = 0;
+  CLUSTERS.forEach(c=>{
+    const n = c.n;
+    for(let i=0;i<n;i+=7){
+      const a = offset + i;
+      const b = offset + Math.min(n-1, i + 1 + Math.floor(Math.random()*5));
+      linePos.push(
+        positions[a*3], positions[a*3+1], positions[a*3+2],
+        positions[b*3], positions[b*3+1], positions[b*3+2]
+      );
+    }
+    offset += n;
+  });
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+  const lineMat = new THREE.LineBasicMaterial({color:0x4a5f86, transparent:true, opacity:0.22});
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  // ---- a wandering "query" vector
+  const queryGeo = new THREE.SphereGeometry(0.45, 16, 16);
+  const queryMat = new THREE.MeshBasicMaterial({color:0xFFB454});
+  const query = new THREE.Mesh(queryGeo, queryMat);
+  scene.add(query);
+
+  const halo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.9, 16, 16),
+    new THREE.MeshBasicMaterial({color:0xFFB454, transparent:true, opacity:0.18})
+  );
+  scene.add(halo);
+
+  // ---- mouse parallax
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  window.addEventListener('pointermove', e=>{
+    tx = (e.clientX / window.innerWidth - 0.5);
+    ty = (e.clientY / window.innerHeight - 0.5);
+  }, {passive:true});
+
+  // ---- resize
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if(canvas.width !== w || canvas.height !== h){
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+  }
+
+  // ---- coords readout
+  const coordsEl = document.getElementById('coords');
+
+  let t = 0;
+  function frame(){
+    resize();
+    if(!reduceMotion){
+      t += 0.0035;
+      points.rotation.y = t * 0.6;
+      points.rotation.x = Math.sin(t * 0.4) * 0.08;
+      lines.rotation.copy(points.rotation);
+
+      // query orbits through the space
+      const qx = Math.sin(t*1.4)*12, qy = Math.cos(t*0.9)*8, qz = Math.sin(t*0.7)*8;
+      query.position.set(qx,qy,qz);
+      halo.position.copy(query.position);
+      const pulse = 1 + Math.sin(t*8)*0.15;
+      halo.scale.setScalar(pulse);
+
+      if(coordsEl && (Math.floor(t*100) % 3 === 0)){
+        coordsEl.textContent = 'vec[' + (qx/12).toFixed(2) + ', ' + (qy/8).toFixed(2) + ', ' + (qz/8).toFixed(2) + ']';
+      }
+    }
+    // parallax eases even with reduced motion off → keep static if reduced
+    if(!reduceMotion){
+      mx += (tx - mx) * 0.04;
+      my += (ty - my) * 0.04;
+      camera.position.x = mx * 6;
+      camera.position.y = -my * 4;
+      camera.lookAt(0,0,0);
+    }
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ============================================================
+   UI: nav border, scroll reveals
+   ============================================================ */
+(function(){
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+
+</body>
+</html>
